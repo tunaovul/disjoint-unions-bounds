@@ -1,6 +1,6 @@
 # The disjoint unions theorem: a tower whose height does not depend on the number of colours
 
-**How far this has been checked.** This proof is not in Lean yet; a formalization is in progress. Two independent AI referee sessions read the first version and accepted it. One of them rewrote it with better constants, and the rewritten text, which is the one below, was read line by line by a third session. The reports are in [referees/](referees/). No human expert has checked it.
+**How far this has been checked.** This proof is not in Lean yet; a formalization is in progress. Two independent AI referee sessions read the first version and accepted it. One of them rewrote it with better constants, and a third referee session checked the rewritten text line by line and accepted it. Its requests for a fuller argument in Section 6 and a comparison in Section 7 are included below. The reports are in [referees/](referees/). No human expert has checked it.
 
 **What was found in the literature.** The theorem is due to Graham and Rothschild [9], and the bound to compare with is A. D. Taylor's [1]. A search on 2026-12-18 found no better stated bound than his for this theorem; the [README](README.md#literature) says what was read and what was not. For sums of integers and for subspaces of $\mathbb F_2^n$, bounds whose height does not depend on the number of colours were known before ([2], [3], [4]). The argument below is an analogue for set unions of methods known there: a dichotomy between rare and dense colours, used at several scales. Section 7 gives more details.
 
@@ -157,11 +157,11 @@ Also $\lambda_{k-1}\ge2^mr\lambda_k\ge4\lambda_k$, so $\lambda_k\le4^{-k}\lambda
 
 $$\log u_{k+1}=3+2\log\frac{mL_k}{\tau_k}+2\log u_k\le2(\lambda_{k-1}+\lambda_k)+2\log u_k\le10\cdot4^{-k}\lambda_0+2\log u_k .$$
 
-Iterating, $\log u_{r+1}\le2^r\bigl(\log u_1+10\lambda_0\sum_{k\ge1}8^{-k}\bigr)=2^r\bigl(\log u_1+\tfrac{10}7\lambda_0\bigr)$. Next, $8m/\beta_1=m/(2^mr\tau_0) < 1/\tau_0$, so $u_1\le\lambda_0$ and $\log u_1\le\log\lambda_0\le\lambda_0/13$, because $\lambda_0\ge87$. Altogether
+Iterating, $\log u_{r+1}\le2^r\bigl(\log u_1+10\lambda_0\sum_{k=1}^{r}8^{-k}\bigr)\le2^r\bigl(\log u_1+\tfrac{10}7\lambda_0\bigr)$. Next, $8m/\beta_1=m/(2^mr\tau_0) < 1/\tau_0$, so $u_1 < \ln(1/\tau_0)=\lambda_0\ln2\le\lambda_0$ and $\log u_1\le\log\lambda_0\le\lambda_0/13$, because $\lambda_0\ge87$. Altogether
 
 $$\log\lceil4u_{r+1}\rceil\le3+1.51\cdot2^r\lambda_0\le2^{r+1}\lambda_0\le2^{r+1}(5+\log r) (2^mr)^r\le(8r\cdot 2^m)^r .$$
 
-The last step uses $2(5+\log r)\le4^r$ for $r\ge2$. This proves Theorem 1. ∎
+The first step uses $\lceil4u\rceil\le8u$ for $u > 1$, and the last one uses $2(5+\log r)\le4^r$ for $r\ge2$. This proves Theorem 1. ∎
 
 ## 5. The recursion and the base case
 
@@ -169,7 +169,7 @@ The last step uses $2(5+\log r)\le4^r$ for $r\ge2$. This proves Theorem 1. ∎
 
 $$2^r\le U(2,r)\le\lfloor e\cdot r!\rfloor .$$
 
-*Lower bound:* give a set $A\subseteq[2^r-1]$ the colour $\lfloor\log\lvert A\rvert\rfloor$. If disjoint $A$, $B$ have colour $i$, then $\lvert A\cup B\rvert\ge2^{i+1}$, so $A\cup B$ has another colour. *Upper bound:* let $n=\lfloor e\cdot r!\rfloor$ and colour the edge $ij$, $0\le i < j\le n$, of the complete graph on $n+1$ vertices by $\chi(\lbrace i+1,\dots,j\rbrace)$. By the classical bound for triangles [8] there is a triangle in one colour. It gives two disjoint intervals whose union has the same colour. For $r=2$ the bound is $U(2,2)\le5$, and colouring $\lbrace1,2,3,4\rbrace$ with sizes 1, 4 in one colour and sizes 2, 3 in the other shows $U(2,2)=5$.
+*Lower bound:* give a set $A\subseteq[2^r-1]$ the colour $\lfloor\log\lvert A\rvert\rfloor$. If disjoint $A$, $B$ have colour $i$, then $\lvert A\cup B\rvert\ge2^{i+1}$, so $A\cup B$ has another colour. *Upper bound:* let $n=\lfloor e\cdot r!\rfloor$ and colour the edge $ij$, $0\le i < j\le n$, of the complete graph on $n+1$ vertices by $\chi(\lbrace i+1,\dots,j\rbrace)$. By the classical bound for triangles [8], every $r$-colouring of the edges of the complete graph on $\lfloor e\cdot r!\rfloor+1$ vertices has a triangle in one colour. It gives two disjoint intervals whose union has the same colour. For $r=2$ the bound is $U(2,2)\le5$, and colouring $\lbrace1,2,3,4\rbrace$ with sizes 1, 4 in one colour and sizes 2, 3 in the other shows $U(2,2)=5$.
 
 **Proof of Theorem 2.** Let $t\ge3$ and $m=U(t-1,r)$. By Section 0, used with $n=2^{(8r\cdot 2^m)^r}$ (an integer), $\log U(t,r)\le(8r\cdot 2^m)^r$. Now $m\ge U(2,r)\ge2^r\ge3+\log r$, so $8r\le2^m$ and $(8r\cdot 2^m)^r\le2^{2rm}$. This is the recursion.
 
@@ -179,7 +179,7 @@ For $r=2$ the top entry can be taken as $Z_2=21$. For large $m$ the proof gives 
 
 ## 6. Different sizes for different colours
 
-Let $U(t_1,\dots,t_r)$ be the least $n$ such that every colouring of the nonempty subsets of $[n]$ with colours $1,\dots,r$ has, for some $c$, a system of size $t_c$ with all nonempty unions in colour $c$. If $t_c=1$ then colour $c$ can be dropped: either it does not occur or we are done. For one colour $U(t)=t$.
+Let $U(t_1,\dots,t_r)$ be the least $n$ such that every colouring of the nonempty subsets of $[n]$ with colours $1,\dots,r$ has, for some $c$, a system of size $t_c$ with all nonempty unions in colour $c$. If $t_c=1$ then colour $c$ can be dropped without changing $U$: either it does not occur or we are done. For one colour $U(t)=t$.
 
 **Theorem 3.** Let $t_1,\dots,t_r\ge2$, $r\ge2$, and $m=U(t_1-1,\dots,t_r-1)$. Then $\log U(t_1,\dots,t_r)\le(8r\cdot 2^m)^r$. Let $t$ be the largest and $s$ the second largest of $t_1,\dots,t_r$, counted with multiplicity. Then
 
@@ -187,7 +187,15 @@ $$U(t_1,\dots,t_r)\le T_{2(s-1)}\bigl(r(t-s+4+\log r)+1\bigr).$$
 
 *Proof.* Take $D$ of size $m$ from Theorem 1. For some $c$ there is a system $E\subseteq\mathrm{NU}(D)$ of size $t_c-1$ with all unions in colour $c$. Add the star of colour $c$. This proves the recursion, which lowers *all* the $t_c$ by 1 at the same time.
 
-After $s-1$ steps at most one colour is left, with size $t-s+1$. Let $Z(m)=r(m+3+\log r)+1$. Theorem 1 gives a value at most $Y=2^{2^{Z(m)-1}}$, and $Z(Y)=rY+r(3+\log r)+1\le Y^2=2^{2^{Z(m)}}$. Start with $m=t-s+1$ and iterate $s-1$ times. (Fewer colours only make the bound smaller.) ∎
+For $0\le j\le s-1$ let $m_j$ be the value of $U$ for the sizes $t_c-(s-1)+j$, where the colours with size at most 1 are dropped. So $m_{s-1}=U(t_1,\dots,t_r)$. For $j=0$ at most one colour is left, with size $t-s+1$, so $m_0=t-s+1$ (if $t=s$, no colour is left and we put $m_0=1$). For $j\ge1$ at least two colours have size at least 2, namely the two largest. So the recursion applies, with $r'\le r$ colours, and
+
+$$\log m_j\le(8r'\cdot 2^{m_{j-1}})^{r'}\le(8r\cdot 2^{m_{j-1}})^r .$$
+
+Let $Z(m)=r(m+3+\log r)+1$, so that $(8r\cdot 2^m)^r=2^{Z(m)-1}$. With $Y=2^{2^{Z(m_{j-1})-1}}$ we get $m_j\le Y$ and
+
+$$Z(m_j)\le Z(Y)=rY+r(3+\log r)+1\le Y^2=T_2(Z(m_{j-1})) .$$
+
+Hence $U(t_1,\dots,t_r)=m_{s-1}\le Z(m_{s-1})\le T_{2(s-1)}(Z(m_0))$, and $Z(m_0)=r(t-s+4+\log r)+1$. (Here $T_h$ is used for real top entries.) ∎
 
 So the height depends only on the *second largest* size. For two colours and $s\le t$: $U(s,t)\le T_{2(s-1)}(2(t-s)+11)$. In the diagonal case Theorem 2 is better by two exponentials, because it starts from $U(2,r)\le e\cdot r!$.
 
@@ -201,6 +209,8 @@ So the height depends only on the *second largest* size. For two colours and $s\
 | $(3,3)$ | 12 | 3 |
 | $(5,5)$ | 40 | 7 |
 | $(t,r)$ | $2r(t-1)$ | $2t-3$ |
+
+The bound itself is smaller too, not only its height. Let $\varphi(y)=r^{3^y}$. Taylor's bound is $\varphi$ applied $r(t-1)$ times to 1. For $t\ge3$ and $r\ge2$ we have $r(t-1)\ge t=(t-2)+2$ and $6r\cdot r! < r^{3^{r^3}}=\varphi(\varphi(1))$. Since $u < v$ implies $2^{2^u} < \varphi(v)$, applying this $t-2$ times shows that the bound of Theorem 2 is below Taylor's.
 
 **The short bound.** The note [PROOF_SHORT.md](PROOF_SHORT.md) uses only Taylor's lemma and gives $U(t,r)\le T_{2(t+r-4)}(15)$ for $t\ge3$, $r\ge2$. For $r=2$ the height is the same as here and the top entry is smaller, so that bound is better. For $r\ge3$ Theorem 2 is better: it saves $2(r-2)$ exponentials.
 

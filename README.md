@@ -86,9 +86,9 @@ To build it (Lean v4.33.1, Mathlib v4.33.1, no other dependency):
   each wrote out an induction for the constant.
 - **Star bound:** not in Lean yet; a formalization is in progress. Two independent AI referee
   sessions read the first version and accepted it. One of them rewrote it with better constants, and
-  a third session read the rewritten text, the one in this repository, line by line.
+  a third referee session checked the rewritten text line by line and accepted it.
 
-The four reports are in [referees/](referees/), with a note on what each of them covers. The
+The five reports are in [referees/](referees/), with a note on what each of them covers. The
 referees belong to the same family of AI models that produced the proofs, so a reading by a human
 expert would be very welcome. In PROOF_STARS.md, Lemma 4 in Section 2 is the place where it would
 help most.
@@ -115,8 +115,9 @@ miss things, and earlier references are welcome.
 
 **Relation to Erdős problem #531.** Folkman's theorem on sums of integers, the subject of
 [problem #531](https://www.erdosproblems.com/531), follows from the disjoint unions theorem by
-reading sets as binary numbers, but for integers the method of Sanders gives more, so nothing is
-claimed here about that problem.
+reading sets as binary numbers. For integers the method of Sanders is stronger in the number of
+colours, and by our own rough estimate also for two colours and many integers. So nothing is claimed
+here about that problem.
 
 ## Files
 
@@ -130,7 +131,7 @@ claimed here about that problem.
 | `DisjointUnions/Tower.lean` | the tower computation |
 | `DisjointUnions/Main.lean` | the theorem |
 | `DisjointUnions/Compare.lean` | the comparison with Taylor's bound |
-| [referees/](referees/) | the four referee reports |
+| [referees/](referees/) | the five referee reports |
 
 ## Credits
 
