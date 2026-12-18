@@ -66,9 +66,12 @@ which has $2t-2$ entries when it is written with $2.3k\log k$ on top.
 
 For every fixed $t\ge4$ and many colours this is smaller than the other two. For $t=3$ the bound of
 Bishnoi and Kucheriya is better, and for two colours the one of Frederickson and Yepremyan is.
-Conlon, Fox, Pham and Yepremyan remark that Sanders' method can be adapted to $\mathbb F_2^n$. By
-our own rough estimate that could give a height that does not grow with $t$. We found no place where
-such a bound is stated.
+
+The corollary is an improvement among bounds stated for many colours, and not necessarily the best
+that known methods give. Conlon, Fox, Pham and Yepremyan 2024 remark, without a proof, that an
+adaptation of Sanders' method to $\mathbb F_2^n$ gives, for two colours, a tower whose height is
+bounded independently of $t$. For more colours we found no such statement, but the same adaptation
+may well be better than all three bounds in the table.
 
 ## The Lean theorems
 
