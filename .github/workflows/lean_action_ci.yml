@@ -16,8 +16,9 @@ jobs:
       - name: Check axioms
         shell: bash
         run: |
-          for t in check_bound check_compare DisjointUnions.disjoint_unions \
-              DisjointUnions.disjoint_unions_tw DisjointUnions.new_lt_taylor; do
+          for t in check_bound check_compare check_star check_star_compare check_subspace \
+              DisjointUnions.disjoint_unions \
+              DisjointUnions.disjoint_unions_tw DisjointUnions.new_lt_taylor DUStar.stars; do
             echo "'$t' depends on axioms: [propext, Classical.choice, Quot.sound]"
           done > expected.log
           lake env lean Check.lean | tee axioms.log
@@ -25,6 +26,8 @@ jobs:
       - name: Kernel replay
         shell: bash
         run: |
-          for m in Defs Taylor Step Tower Main Compare; do
+          for m in Defs Taylor Step Tower Main Compare Stars.Defs Stars.Base Stars.Box Stars.Noise \
+              Stars.Chi Stars.Model Stars.PerV Stars.Geom Stars.TwoScale Stars.Stmt Stars.Pigeon \
+              Stars.Sizes Stars.Tower Stars.Main Stars.Corollaries; do
             lake env leanchecker "DisjointUnions.$m"
           done

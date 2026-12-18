@@ -92,7 +92,7 @@ $$Y(t,r)\le T_2\bigl(\max(Y(t,r-1),Y(t-1,r))\bigr)\qquad (t\ge 3, r\ge 2).$$
 3. **Counting entries.** $T_h(x)$ is a stack with $h+1$ entries. So (a) has $2(t+r-2)+1$ entries and (b) has $2(t+r-4)+1$, against $2r(t-1)$ in Taylor's bound. For $t=3$, $r=2$ this is 7 and 3 against 8.
 4. **The case $t=2$.** The truth is at most $e\cdot r!$, so the theorem is only of interest for $t\ge 3$.
 5. **Lower bounds** are far away. Taylor records $U(t,2) > 2^{ct}$ for every $c < 1$ and large $t$.
-6. For $r\ge 3$ the bound in [PROOF_STARS.md](PROOF_STARS.md) is smaller. Its height does not depend on $r$, but the proof is longer and is not in Lean.
+6. For $r\ge 3$ the bound in [PROOF_STARS.md](PROOF_STARS.md) is smaller. Its height does not depend on $r$, but the proof is longer. It is in Lean as well.
 
 ## 5. What Lean checks
 

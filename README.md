@@ -2,9 +2,9 @@
 
 [![Lean Action CI](https://github.com/tunaovul/disjoint-unions-bounds/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/tunaovul/disjoint-unions-bounds/actions/workflows/lean_action_ci.yml)
 
-December 2026. Not peer reviewed. **No human expert has checked these results.** The first bound
-has a complete Lean 4 proof. The second one is stronger for three or more colours and is not in Lean
-yet.
+December 2026. Not peer reviewed. **No human expert has checked these results.** Both bounds
+have complete Lean 4 proofs, and so do the comparison with the earlier bound and the corollary on
+subspaces of $\mathbb F_2^n$.
 
 ## The theorem
 
@@ -33,7 +33,7 @@ entry included: $T_h(x)$ has $h+1$ entries.
 | Taylor 1981, Theorem 3.1: the stack $r^{3^{r^{3^{\cdots}}}}$ | $t,r \ge 2$ | $2r(t-1)$ | 8 | 12 | 40 |
 | **Short bound**, as checked in Lean: $T_{2(t+r-2)}(12)$ | $t,r \ge 1$ | $2(t+r)-3$ | 7 | 9 | 17 |
 | Short bound with better starting values, by hand: $T_{2(t+r-4)}(15)$ | $t \ge 3$, $r \ge 2$ | $2(t+r)-7$ | 3 | 5 | 13 |
-| **Star bound**, by hand: $T_{2(t-2)}(6r \cdot r!)$ | $t,r \ge 2$ | $2t-3$ | 3 | 3 | 7 |
+| **Star bound**, as checked in Lean: $T_{2(t-2)}(6r \cdot r!)$ | $t,r \ge 2$ | $2t-3$ | 3 | 3 | 7 |
 
 - **The short bound** replaces the product of $t$ and $r$ in the height by their sum. The proof is
   elementary and close to Taylor's: it uses his main lemma, but in separate blocks instead of
@@ -47,7 +47,30 @@ entry included: $T_h(x)$ has $h+1$ entries.
 - The known lower bounds are far away. Taylor records $U(t,2) > 2^{ct}$ for every $c < 1$ and large
   $t$.
 
-## The Lean theorem
+## A corollary for subspaces
+
+Let $R_2(t;k)$ be the least $n$ such that every colouring of the nonzero vectors of $\mathbb F_2^n$
+with $k$ colours has a $t$-dimensional subspace whose nonzero vectors have one colour. Disjoint sets
+have independent indicator vectors, so $R_2(t;k)\le U(t,k)$. This reduction is well known. With the
+star bound it gives, for $t,k\ge2$,
+
+$$R_2(t;k)\le T_{2(t-2)}(6k\cdot k!),$$
+
+which has $2t-2$ entries when it is written with $2.3k\log k$ on top.
+
+| Bound | Entries | $t=4$ | $t=5$ |
+|---|---|---|---|
+| Frederickson and Yepremyan 2025 | $(k-1)(t-1)+1$ | $3k-2$ | $4k-3$ |
+| Bishnoi and Kucheriya, July 2026 (top entry $c_tk\log k$) | $2^{t-1}-1$ | 7 | 15 |
+| This corollary (top entry $2.3k\log k$) | $2t-2$ | 6 | 8 |
+
+For every fixed $t\ge4$ and many colours this is smaller than the other two. For $t=3$ the bound of
+Bishnoi and Kucheriya is better, and for two colours the one of Frederickson and Yepremyan is.
+Conlon, Fox, Pham and Yepremyan remark that Sanders' method can be adapted to $\mathbb F_2^n$. By
+our own rough estimate that could give a height that does not grow with $t$. We found no place where
+such a bound is stated.
+
+## The Lean theorems
 
 ```lean
 /-- `tw h x`: a tower of `h` twos topped by `x`. -/
@@ -61,14 +84,30 @@ theorem disjoint_unions (t r n : ℕ) (ht : 1 ≤ t) (hr : 1 ≤ r)
 
 theorem new_lt_taylor (t r : ℕ) (ht : 3 ≤ t) (hr : 2 ≤ r) :
     tw (2 * (t + r - 2)) 12 < taylor r t
+
+theorem disjoint_unions_stars (t r n : ℕ) (ht : 2 ≤ t) (hr : 2 ≤ r)
+    (hn : (fun y => 2 ^ y)^[2 * (t - 2)] (6 * r * r.factorial) ≤ n)
+    (χ : Finset (Fin n) → Fin r) :
+    ∃ D : Fin t → Finset (Fin n), (∀ i, (D i).Nonempty) ∧
+      (∀ i j, i ≠ j → Disjoint (D i) (D j)) ∧
+      ∃ c, ∀ J : Finset (Fin t), J.Nonempty → χ (J.biUnion D) = c
+
+theorem star_lt_taylor (t r : ℕ) (ht : 2 ≤ t) (hr : 2 ≤ r) :
+    (fun y => 2 ^ y)^[2 * (t - 2)] (6 * r * r.factorial) < taylor r t
+
+theorem subspace (t k n : ℕ) (ht : 2 ≤ t) (hk : 2 ≤ k)
+    (hn : (fun y => 2 ^ y)^[2 * (t - 2)] (6 * k * k.factorial) ≤ n)
+    (χ : (Fin n → ZMod 2) → Fin k) :
+    ∃ W : Submodule (ZMod 2) (Fin n → ZMod 2), Module.finrank (ZMod 2) W = t ∧
+      ∃ c, ∀ w ∈ W, w ≠ 0 → χ w = c
 ```
 
 Here `taylor r t` is Taylor's stack with `2 * r * (t - 1)` entries, written as
 `(fun y => r ^ (3 ^ y))^[r * (t - 1)] 1`. The colouring `χ` also gives a colour to the empty set,
 which plays no role. `disjoint_unions_tw` is the same theorem with `n` equal to the tower.
 
-The proof is complete: there is no `sorry`, and it uses only the standard axioms `propext`,
-`Classical.choice` and `Quot.sound`. [Check.lean](Check.lean) states both theorems again with Mathlib
+The proofs are complete: there is no `sorry`, and they use only the standard axioms `propext`,
+`Classical.choice` and `Quot.sound`. [Check.lean](Check.lean) states all five theorems again with Mathlib
 notions only and prints the axioms. The CI fails if they are not exactly these three, and it
 replays the proofs in the kernel with `leanchecker`.
 
@@ -84,14 +123,15 @@ To build it (Lean v4.33.1, Mathlib v4.33.1, no other dependency):
 - **Short bound, $T_{2(t+r-4)}(15)$:** the two main steps are the ones in Lean. The starting values
   and the final computation are by hand. Two independent AI referee sessions checked the step and
   each wrote out an induction for the constant.
-- **Star bound:** not in Lean yet; a formalization is in progress. Two independent AI referee
-  sessions read the first version and accepted it. One of them rewrote it with better constants, and
-  a third referee session checked the rewritten text line by line and accepted it.
+- **Star bound, $T_{2(t-2)}(6r \cdot r!)$:** complete Lean proof, with exactly these constants. The
+  proof in words was also read by three AI referee sessions. The version with a different size for
+  each colour (Theorem 3 in PROOF_STARS.md) is by hand only.
+- **Comparison with Taylor, and the corollary for subspaces:** complete Lean proofs.
 
 The five reports are in [referees/](referees/), with a note on what each of them covers. The
 referees belong to the same family of AI models that produced the proofs, so a reading by a human
-expert would be very welcome. In PROOF_STARS.md, Lemma 4 in Section 2 is the place where it would
-help most.
+expert would be very welcome. Lean settles that the proofs are correct. What it cannot settle is
+whether the bounds are new.
 
 ## Literature
 
@@ -131,6 +171,8 @@ here about that problem.
 | `DisjointUnions/Tower.lean` | the tower computation |
 | `DisjointUnions/Main.lean` | the theorem |
 | `DisjointUnions/Compare.lean` | the comparison with Taylor's bound |
+| `DisjointUnions/Stars/` | the star bound, 14 files; `Main.lean` has the two main theorems |
+| `DisjointUnions/Stars/Corollaries.lean` | the star bound for every larger $n$, below Taylor's bound, and the corollary for subspaces |
 | [referees/](referees/) | the five referee reports |
 
 ## Credits
@@ -144,6 +186,8 @@ direction and decided on publication.
 
 ## References
 
+- B. Frederickson, L. Yepremyan, *Vector space Ramsey numbers and weakly Sidorenko affine
+  configurations*, Q. J. Math. 76 (2025) 77–94. [arXiv:2308.13489](https://arxiv.org/abs/2308.13489).
 - V. Bergelson, *A density statement generalizing Schur's theorem*, J. Combin. Theory Ser. A 43
   (1986) 338–343. (Known to us through its review.)
 - V. Bergelson, N. Hindman, *Density versions of two generalizations of Schur's theorem*, J. Combin.

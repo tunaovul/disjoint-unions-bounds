@@ -1,6 +1,6 @@
 # The disjoint unions theorem: a tower whose height does not depend on the number of colours
 
-**How far this has been checked.** This proof is not in Lean yet; a formalization is in progress. Two independent AI referee sessions read the first version and accepted it. One of them rewrote it with better constants, and a third referee session checked the rewritten text line by line and accepted it. Its requests for a fuller argument in Section 6 and a comparison in Section 7 are included below. The reports are in [referees/](referees/). No human expert has checked it.
+**How far this has been checked.** Theorem 2 has a complete Lean 4 proof with the constants given here, and Theorem 1 has one with a slightly larger $n$ (see the end of Section 7). Both are in [DisjointUnions/Stars](DisjointUnions/Stars/Main.lean). Theorem 3 is by hand only. Two independent AI referee sessions read the first version and accepted it. One of them rewrote it with better constants, and a third referee session checked the rewritten text line by line and accepted it. Its requests for a fuller argument in Section 6 and a comparison in Section 7 are included below. The reports are in [referees/](referees/). No human expert has checked it.
 
 **What was found in the literature.** The theorem is due to Graham and Rothschild [9], and the bound to compare with is A. D. Taylor's [1]. A search on 2026-12-18 found no better stated bound than his for this theorem; the [README](README.md#literature) says what was read and what was not. For sums of integers and for subspaces of $\mathbb F_2^n$, bounds whose height does not depend on the number of colours were known before ([2], [3], [4]). The argument below is an analogue for set unions of methods known there: a dichotomy between rare and dense colours, used at several scales. Section 7 gives more details.
 
@@ -217,6 +217,14 @@ The bound itself is smaller too, not only its height. Let $\varphi(y)=r^{3^y}$. 
 **Integers.** For sums of integers the bound of Sanders [2] is stronger in the number of colours: for every fixed partition regular system it is double exponential in a power of $r$. His theorem does not give disjoint sets, and we do not know an analogue of that strength for disjoint unions. The natural question is whether $U(t,r)\le2^{2^{r^{O(1)}}}$ for fixed $t$, with the exponent depending on $t$. Theorem 2 gives $2t-4$ exponentials above $6r\cdot r!$.
 
 **Related methods.** The dichotomy used here (a colour is either so rare at some scale that it can be avoided, or it has a star) is close to the sparsity-expansion dichotomy of Chapman and Prendiville [3] and to the bootstrapping of Sanders [2], both for integers. Older qualitative roots are in Bergelson [5] and in Bergelson and Hindman [6]. For subspaces of $\mathbb F_2^n$, Bishnoi and Kucheriya [4] have a tower whose height does not depend on the number of colours, with a different proof, and Conlon, Fox, Pham and Yepremyan [7] remark that Sanders' method can be adapted there. None of these results was found to imply Theorem 2.
+
+**Subspaces of $\mathbb F_2^n$.** Let $R_2(t;k)$ be the least $n$ such that every $k$-colouring of the nonzero vectors of $\mathbb F_2^n$ has a $t$-dimensional subspace whose nonzero vectors have one colour. Colour a nonempty $S\subseteq[n]$ with the colour of its indicator vector. Disjoint nonempty sets have independent indicator vectors, and the nonzero vectors of their span are the indicators of the nonempty unions. So, for $t,k\ge2$,
+
+$$R_2(t;k)\le U(t,k)\le T_{2(t-2)}(6k\cdot k!)\le T_{2t-3}(2.3k\log k) ,$$
+
+because $\log(6k\cdot k!)\le2.3k\log k$ for $k\ge2$. The reduction is well known. Bishnoi and Kucheriya [4] have $2^{t-1}-2$ exponentials above $c_tk\log k$, so for every fixed $t\ge4$ and many colours this is better, and for $t=3$ theirs is. The [README](README.md#a-corollary-for-subspaces) has a table. The first two inequalities together are the theorem `subspace` in Lean.
+
+**Differences in the Lean proof.** Lean proves Theorem 1 under the condition $\log n\ge4^{r+1}\cdot r\cdot(3r\cdot 2^m)^r+2$ instead of $(8r\cdot 2^m)^r$. This is enough for Theorem 2 as stated. Finite sums with product weights replace the measures, Lemma 2 is proved by induction instead of with an orthonormal basis, and Step 3 of Lemma 4 uses a first moment bound instead of Chebyshev's inequality.
 
 **Lower bounds** are far away. Taylor records $U(t,2) > 2^{ct}$ for every $c < 1$ and large $t$, and $U(t,r)\ge U(2,r)\ge2^r$.
 
