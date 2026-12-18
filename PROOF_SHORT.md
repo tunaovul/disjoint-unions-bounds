@@ -39,9 +39,9 @@ Let $\mathcal X_c=\mathrm{NU}(V_c)\cup\lbrace\emptyset\rbrace$ and $\mathcal X=\
 
 $$\chi(X\cup d\cup s)=\chi(X\cup d)\quad\text{for all } X\in\mathcal X \text{ and } s\in \mathrm{NU}(D).$$
 
-*Case 1: for some colour $c$, no $X\in\mathcal X_c$ has $\chi(X\cup d)=c$.* Add $d$ to $V_c$. The new unions are the sets $X\cup d$ with $X\in\mathcal X_c$, so $\mathrm{NU}(V_c)$ still avoids $c$. If $V_c$ now has size $L=U(t,r-1)$, then $\mathrm{NU}(V_c)$ uses at most $r-1$ colours and contains the required system of size $t$.
+*Case 1:* for some colour $c$, no $X\in\mathcal X_c$ has $\chi(X\cup d)=c$. Add $d$ to $V_c$. The new unions are the sets $X\cup d$ with $X\in\mathcal X_c$, so $\mathrm{NU}(V_c)$ still avoids $c$. If $V_c$ now has size $L=U(t,r-1)$, then $\mathrm{NU}(V_c)$ uses at most $r-1$ colours and contains the required system of size $t$.
 
-*Case 2: for every colour $c$ there is $X_c\in\mathcal X_c$ with $\chi(X_c\cup d)=c$.* Since $D$ has size $U(t-1,r)$, there is a system $E\subseteq \mathrm{NU}(D)$ of size $t-1$ with $\mathrm{NU}(E)$ in one colour $c$. Let $B=X_c\cup d$. It is disjoint from the members of $E$, and $B\cup s$ has colour $c$ for $s=\emptyset$ and for every $s\in \mathrm{NU}(E)$. So $E\cup\lbrace B\rbrace$ is the required system.
+*Case 2:* for every colour $c$ there is $X_c\in\mathcal X_c$ with $\chi(X_c\cup d)=c$. Since $D$ has size $U(t-1,r)$, there is a system $E\subseteq \mathrm{NU}(D)$ of size $t-1$ with $\mathrm{NU}(E)$ in one colour $c$. Let $B=X_c\cup d$. It is disjoint from the members of $E$, and $B\cup s$ has colour $c$ for $s=\emptyset$ and for every $s\in \mathrm{NU}(E)$. So $E\cup\lbrace B\rbrace$ is the required system.
 
 Case 1 can occur at most $r(L-1)$ times before some $V_c$ has size $L$, so the blocks suffice. ∎
 

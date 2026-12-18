@@ -104,13 +104,13 @@ $$e_j=\bigcup_{a_j < h\le b_j}s^{j,h},\qquad x_i=y_i\cup s^{(a_1,\dots,a_m)} .$$
 
 The $e_j$ are pairwise disjoint and disjoint from the $x_i$. For $J\subseteq[m]$ let $e_J=\bigcup_{j\in J}e_j$. Then $x_i\cup e_J=y_i\cup s^{v^\sigma}$, where $\sigma$ is the indicator of $J$. So with probability at least $\frac\beta2$ we have $x_i\cup e_J\in G_i$ for all $i$ and all $J$, including $J=\emptyset$.
 
-*Step 6: avoiding $H$.* The numbers $a_j,b_j$ are now fixed. For $J\ne\emptyset$ the set $e_J$ has law $\mu_{b\varepsilon}$ with $b=\sum_{j\in J}(b_j-a_j)$ and $1\le b\le mL$. So some $e_J$ is in $H$ with probability at most $2^m\cdot2^{-m-3}\beta=\frac\beta8$. Some $e_j$ is empty with probability at most $m(1-\varepsilon)^n\le me^{-\varepsilon n}\le\frac\beta8$, by (B).
+*Step 6: avoiding* $H$. The numbers $a_j,b_j$ are now fixed. For $J\ne\emptyset$ the set $e_J$ has law $\mu_{b\varepsilon}$ with $b=\sum_{j\in J}(b_j-a_j)$ and $1\le b\le mL$. So some $e_J$ is in $H$ with probability at most $2^m\cdot2^{-m-3}\beta=\frac\beta8$. Some $e_j$ is empty with probability at most $m(1-\varepsilon)^n\le me^{-\varepsilon n}\le\frac\beta8$, by (B).
 
 Since $\frac\beta2-\frac\beta8-\frac\beta8 > 0$, some outcome has all the required properties, with $D=\lbrace e_1,\dots,e_m\rbrace$. ∎
 
 ## 3. The pigeonhole over $r+1$ scales
 
-*Proof of Theorem 1, apart from the size of $n$.* Let $F_c$ be the family of sets of colour $c$. The empty set has no colour and lies in no $F_c$.
+*Proof of Theorem 1, apart from the size of* $n$. Let $F_c$ be the family of sets of colour $c$. The empty set has no colour and lies in no $F_c$.
 
 **Thresholds.** Put $\tau_r=\frac1{2r}$ and, for $k=r,r-1,\dots,1$,
 
